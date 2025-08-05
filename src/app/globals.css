@@ -1,0 +1,12 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font), sans-serif,   Arial, Helvetica, sans-serif;
+}
+
+.header-container {
+  display: flex;
+  margin-top: 40px;
+  justify-content: center;
+}
