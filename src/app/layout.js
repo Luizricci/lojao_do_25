@@ -1,6 +1,7 @@
 import React from "react";
 import Header from "../components/Header"
 import { Roboto } from "next/font/google";
+import produtos from "../data/card_data";
 import "./globals.css";
 
 const font = Roboto ({
@@ -21,7 +22,7 @@ export default function RootLayout({ children }) {
     return (
         <html>
             <div className="header-container">
-              <Header/>
+              <Header totalProdutos={produtos.length} />
             </div>
             <body className={font.variable}>{children}</body>
         </html>

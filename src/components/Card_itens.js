@@ -1,18 +1,26 @@
 import style from '../styles/CardItens.module.css';
+import Image from 'next/image';
 
-export default function CardItens() {
+export default function CardItens({ imagem, modelo, preco, descricao, avaliacao_star, avaliacao_numero }) {
+    
     return (
         <div className={style.card}>
             <div className={style.cardContainer}>
-                <div className={style.productImage}>📱 Xiaomi</div>
-                <div className={style.productTitle}>Xiaomi 13 Pro 256GB Leica</div>
-                <div className={style.productPrice}>R$ 3.999,00</div>
-                <div className={style.productDescription}>
-                    Smartphone premium com câmeras Leica, carregamento ultra-rápido 120W e tela AMOLED.
+                <div className={style.productImage}>
+                    <Image 
+                        src={imagem} 
+                        alt={modelo} 
+                        className={style.productImg}
+                        width={200}
+                        height={200}
+                    />
                 </div>
+                <div className={style.productTitle}>{modelo}</div>
+                <div className={style.productPrice}>{preco}</div>
+                <div className={style.productDescription}>{descricao}</div>
                 <div className={style.productRating}>
-                    <span className={style.stars}>⭐⭐⭐⭐⭐</span>
-                    <span>(4.5) - 654 avaliações</span>
+                    <span className={style.stars}>{'⭐'.repeat(avaliacao_star)}</span>
+                    <span>({avaliacao_numero}) - {avaliacao_numero} avaliações</span>
                 </div>
             </div>
         </div>
